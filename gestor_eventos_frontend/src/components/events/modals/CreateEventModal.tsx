@@ -1,0 +1,59 @@
+import { Dialog, Transition } from "@headlessui/react";
+import { Fragment } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import CreateEventForm from "../forms/CreateEventForm";
+import CloseModalButton from "../../utils/buttons/CloseModalButton";
+
+export default function CreateEventModal() {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const show = !!queryParams.get("newEvent");
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <Transition appear show={show} as={Fragment}>
+        <Dialog
+          as="div"
+          className="relative z-10 "
+          onClose={() => navigate(location.pathname, { replace: true })}
+        >
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/20" />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-y-auto ">
+            <div className="flex min-h-full items-center justify-center p-4 text-center ">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
+              >
+                <Dialog.Panel className="transform overflow-hidden rounded-lg bg-linear-to-br from-gray-800 via-fuchsia-950 to-gray-800  px-4 pt-5 pb-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-6">
+                  <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-bold">Crear Nuevo Evento</h2>
+                    <CloseModalButton />
+                  </div>
+
+                  <CreateEventForm />
+                </Dialog.Panel>
+              </Transition.Child>
+            </div>
+          </div>
+        </Dialog>
+      </Transition>
+    </>
+  );
+}
